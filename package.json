@@ -9,5 +9,12 @@
   },
   "devDependencies": {
     "vite": "^5.4.14"
+  },
+  "dependencies": {
+    "aos": "^2.3.4",
+    "autoprefixer": "^10.4.27",
+    "lucide": "^0.469.0",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^3.4.19"
   }
 }

@@ -1,3 +1,6 @@
+import { createIcons, icons } from 'lucide';
+import AOS from 'aos';
+
 (function () {
     'use strict';
 
@@ -6,9 +9,7 @@
         yearEl.textContent = new Date().getFullYear();
     }
 
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
+    createIcons({ icons });
 
     var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     function syncReduceMotionClass() {
@@ -21,15 +22,13 @@
         prefersReducedMotion.addListener(syncReduceMotionClass);
     }
 
-    if (typeof AOS !== 'undefined') {
-        AOS.init({
-            disable: prefersReducedMotion.matches,
-            duration: 700,
-            once: true,
-            offset: 60,
-            easing: 'ease-out-cubic',
-        });
-    }
+    AOS.init({
+        disable: prefersReducedMotion.matches,
+        duration: 700,
+        once: true,
+        offset: 60,
+        easing: 'ease-out-cubic',
+    });
 
     var menuBtn = document.getElementById('mobile-menu-btn');
     var mobileMenu = document.getElementById('mobile-menu');
@@ -49,9 +48,7 @@
             iconOpen.classList.remove('hidden');
             iconClose.classList.add('hidden');
         }
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
+        createIcons({ icons });
     }
 
     if (menuBtn) {
